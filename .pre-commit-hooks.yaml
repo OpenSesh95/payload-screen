@@ -1,0 +1,6 @@
+- id: payload-screen
+  name: payload-screen (secrets and personal data)
+  entry: payload-screen scan
+  language: python
+  types: [text]
+  args: ["--kinds", "secret,pii,infra"]
