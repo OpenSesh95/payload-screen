@@ -1,11 +1,11 @@
 # CLAUDE.md — payload-screen
 
-This file encodes the Mitya coding profile (v1.1.0) as agent instructions
+This file encodes the repo's coding profile (v1.1.0) as agent instructions
 for Claude Code sessions working in this repo.
 
 ## The gate rule
 
-Every change that lands on `main` must carry a recorded MITYA PASS: the
+Every change that lands on `main` must carry a recorded profile pass: the
 12 rules below, checked in the PR template. No pass, no landing.
 
 ## Operating rules (v1.0.0)
