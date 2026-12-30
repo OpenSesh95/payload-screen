@@ -51,7 +51,7 @@ All notable changes are recorded here. This project follows semantic versioning.
   catalogue table.
 - `SECURITY.md` — threat model, what the library does NOT do, credential
   handling.
-- `CLAUDE.md` — Mitya coding profile rules as agent instructions.
+- `CLAUDE.md` — coding profile rules as agent instructions.
 
 ### Invariants
 - Zero runtime dependencies (stdlib only).
