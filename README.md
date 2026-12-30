@@ -4,6 +4,30 @@
 
 Most leaks aren't hacks. They're a token in an exception message, an email in an analytics event, a private IP in a published doc. payload-screen is the cheap check at the door.
 
+## 🏗️ Architecture
+
+Text or a record goes in; every detector in the catalogue runs in priority order, overlaps and `screen:allow` lines are dropped, and what comes out is masked findings, a redacted copy, or a refused record.
+
+```mermaid
+flowchart LR
+    input["text, file or record"] --> select["_select()<br/>kinds + skip"]
+    catalogue[("detectors.py DETECTORS<br/>secret · pii · infra")] --> select
+    select --> match["regex + validators<br/>luhn_ok · _not_env_name · _private_ipv4"]
+    match --> overlap{"overlap or<br/>screen:allow line?"}
+    overlap -->|yes| drop["dropped"]
+    overlap -->|no| finding["Finding<br/>masked preview"]
+    finding --> screen["screen()"]
+    finding --> redact["redact()<br/>#lt;redacted:name#gt;"]
+    finding --> record["screen_record()<br/>clean dict or Refused"]
+    screen --> cli["payload-screen scan · redact · list"]
+    cli -->|"exit 1 on any finding"| hook["pre-commit hook"]
+```
+
+- `src/payload_screen/detectors.py`: the detector catalogue and validators
+- `src/payload_screen/screen.py`: `screen()`, `redact()`, `screen_record()`, `Finding`, `Refused`
+- `src/payload_screen/cli.py`: `scan`, `redact`, `list`
+- `.pre-commit-hooks.yaml`: the hook entry; more detail in `docs/ARCHITECTURE.md`
+
 ## What it catches
 
 | Kind | Detectors |
