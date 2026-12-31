@@ -1,6 +1,6 @@
 # Add to your repo's .pre-commit-config.yaml
 repos:
-  - repo: https://github.com/<you>/payload-screen
+  - repo: https://github.com/OpenSesh95/payload-screen
     rev: v0.1.0
     hooks:
       - id: payload-screen

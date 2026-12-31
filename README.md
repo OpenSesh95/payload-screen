@@ -44,7 +44,7 @@ Validators cut the classic false positives: a 16-digit order number that fails L
 
 ```yaml
 repos:
-  - repo: https://github.com/<you>/payload-screen
+  - repo: https://github.com/OpenSesh95/payload-screen
     rev: v0.1.0
     hooks:
       - id: payload-screen
